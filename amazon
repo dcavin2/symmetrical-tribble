@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>@peace — Honest Product Reviews</title>
+  <meta name="description" content="@peace — honest, calm, and clear product reviews to help you shop with peace of mind." />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7fbfc;
+      --card:#ffffff;
+      --accent:#5aa6d8;
+      --muted:#6b7280;
+      --radius:12px;
+      --shadow: 0 8px 24px rgba(12,20,33,0.06);
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    .wrap{max-width:var(--container);margin:32px auto;padding:0 20px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{
+      width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#e6f6ff,var(--accent));
+      display:grid;place-items:center;font-weight:700;color:#073a57;font-size:18px;
+      box-shadow:var(--shadow);
+    }
+    .brand h1{font-size:18px;margin:0}
+    .tag{color:var(--muted);font-size:13px;margin-top:4px}
+
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{
+      background:var(--accent);color:white;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;
+      box-shadow:0 6px 18px rgba(90,166,216,0.18)
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:32px}
+    .hero-left h2{font-size:32px;margin:0 0 12px 0}
+    .hero-left p{color:var(--muted);margin:0 0 18px}
+    .hero-actions{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{border:1px solid #e6eef6;background:transparent;color:var(--accent)}
+    .hero-right{background:linear-gradient(180deg, #f8fdff, white);padding:18px;border-radius:14px;box-shadow:var(--shadow)}
+    .featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .featured{background:white;padding:10px;border-radius:10px;display:flex;gap:10px;align-items:center}
+    .featured img{width:58px;height:58px;border-radius:8px;object-fit:cover}
+    .featured .name{font-size:13px;font-weight:600}
+    .featured .meta{font-size:12px;color:var(--muted)}
+
+    /* Reviews grid */
+    .section{margin:36px 0}
+    .section h3{margin:0 0 12px 0}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{
+      background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .card img{width:100%;height:160px;border-radius:10px;object-fit:cover;display:block}
+    .rating{display:flex;align-items:center;gap:8px;font-size:13px}
+    .stars{color:#f5b400;font-size:14px}
+    .card h4{margin:0;font-size:16px}
+    .excerpt{color:var(--muted);font-size:14px}
+    .card-footer{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+    .price{font-weight:700}
+    .visit{background:var(--accent);color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:700;font-size:14px}
+
+    /* About & footer */
+    .about{display:flex;gap:20px;align-items:flex-start}
+    .about p{color:var(--muted);margin:0}
+    footer{border-top:1px solid #e9f1f6;padding:20px 0;margin-top:40px;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .hero-right{order:2}
+    }
+
+    /* small utilities */
+    .muted{color:var(--muted)}
+    .disclosure{font-size:12px;color:#475569}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">@p</div>
+        <div>
+          <h1>@peace</h1>
+          <div class="tag">Honest reviews • Peace of mind shopping</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#reviews">Reviews</a>
+        <a href="#top-picks">Top Picks</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-left">
+        <h2 id="hero-heading">Honest reviews so you can shop with peace of mind</h2>
+        <p>We test products, keep bias low, and give clear pros & cons so you can decide fast. Fresh reviews every week.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#reviews">Read Reviews</a>
+          <a class="btn btn-outline" href="#top-picks">See Top Picks</a>
+        </div>
+        <p style="margin-top:12px;color:var(--muted)">Affiliate disclosure: we may earn a commission if you buy through our links — at no extra cost to you. We only recommend products we would use ourselves.</p>
+      </div>
+
+      <aside class="hero-right" aria-label="Featured products">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong>Trending now</strong>
+          <span class="muted" style="font-size:13px">Updated Oct 2025</span>
+        </div>
+        <div class="featured-grid">
+          <div class="featured">
+            <img src="https://via.placeholder.com/120x120.png?text=Product+1" alt="Product 1">
+            <div>
+              <div class="name">Insulated Tumbler</div>
+              <div class="meta">Top-rated for 2025</div>
+            </div>
+          </div>
+          <div class="featured">
+            <img src="https://via.placeholder.com/120x120.png?text=Product+2" alt="Product 2">
+            <div>
+              <div class="name">Smart Plug</div>
+              <div class="meta">Most useful tech</div>
+            </div>
+          </div>
+          <div class="featured">
+            <img src="https://via.placeholder.com/120x120.png?text=Product+3" alt="Product 3">
+            <div>
+              <div class="name">Reusable Bags</div>
+              <div class="meta">Eco kitchen</div>
+            </div>
+          </div>
+          <div class="featured">
+            <img src="https://via.placeholder.com/120x120.png?text=Product+4" alt="Product 4">
+            <div>
+              <div class="name">Acne Patches</div>
+              <div class="meta">Viral beauty</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <h3>Latest Reviews</h3>
+      <div class="grid">
+        <!-- Card 1 -->
+        <article class="card" itemscope itemtype="http://schema.org/Review">
+          <img src="https://via.placeholder.com/800x600.png?text=Insulated+Tumbler" alt="Insulated tumbler" itemprop="image">
+          <div class="rating"><span class="stars">★★★★☆</span><span class="muted">4.2 / 5</span></div>
+          <h4 itemprop="name">Insulated Travel Tumbler — Long-lasting Chill</h4>
+          <p class="excerpt" itemprop="reviewBody">Excellent heat/cold retention, comfy grip, and dishwasher safe. Great for commuting and outdoors.</p>
+          <div class="card-footer">
+            <div>
+              <div class="price">$29.99</div>
+              <div class="muted" style="font-size:12px">Ideal for daily use</div>
+            </div>
+            <!-- Replace href below with your Amazon Associates link -->
+            <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored">View on Amazon</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x600.png?text=Smart+Plug" alt="Smart plug">
+          <div class="rating"><span class="stars">★★★☆☆</span><span class="muted">3.8 / 5</span></div>
+          <h4>Wi-Fi Smart Plug — Budget Home Automation</h4>
+          <p class="excerpt">Easy setup, reliable scheduling, and voice control support. Best for lighting & small appliances.</p>
+          <div class="card-footer">
+            <div>
+              <div class="price">$15.99</div>
+              <div class="muted" style="font-size:12px">Great entry-level smart home gadget</div>
+            </div>
+            <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored">View on Amazon</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <img src="https://via.placeholder.com/800x600.png?text=Reusable+Bags" alt="Reusable food storage bags">
+          <div class="rating"><span class="stars">★★★★★</span><span class="muted">4.7 / 5</span></div>
+          <h4>Reusable Food Storage Set — Eco & Durable</h4>
+          <p class="excerpt">Stands up to daily use, seals tightly, and washes easily. A sustainable swap for single-use bags.</p>
+          <div class="card-footer">
+            <div>
+              <div class="price">$22.99</div>
+              <div class="muted" style="font-size:12px">Best value pack</div>
+            </div>
+            <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored">View on Amazon</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Top Picks -->
+    <section id="top-picks" class="section">
+      <h3>Top Picks</h3>
+      <div style="display:flex;gap:16px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px" class="card">
+          <h4>Editor’s Choice — Best Overall</h4>
+          <p class="excerpt">Balanced price, durability, and overall value. A reliable pick for most shoppers.</p>
+          <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-block;margin-top:8px">Check Price</a>
+        </div>
+        <div style="flex:1;min-width:240px" class="card">
+          <h4>Best Budget Pick</h4>
+          <p class="excerpt">Great features without the premium price tag — the best option for tight budgets.</p>
+          <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-block;margin-top:8px">Check Price</a>
+        </div>
+        <div style="flex:1;min-width:240px" class="card">
+          <h4>Best Premium Pick</h4>
+          <p class="excerpt">Top-of-line features and build quality for those who want the best experience.</p>
+          <a class="visit" href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer sponsored" style="display:inline-block;margin-top:8px">Check Price</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <h3>About @peace</h3>
+      <div class="about">
+        <div style="flex:1">
+          <p class="muted">@peace is a small review site focused on delivering calm, clear, and practical product reviews. We test products hands-on or gather trusted data so you can make confident buying choices — quickly.</p>
+          <p class="muted">We participate in the Amazon Associates Program and may earn a small commission when you buy using our links. This never increases the price you pay.</p>
+        </div>
+        <div style="width:260px">
+          <strong>Contact</strong>
+          <p class="muted" style="margin-top:8px">Email: <a href="mailto:hello@peace.example">hello@peace.example</a></p>
+          <p class="muted">Instagram: <a href="https://instagram.com/peace" target="_blank" rel="noopener noreferrer">@peace</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="disclosure">Affiliate disclosure: @peace may earn commissions from purchases made through links on this site. We only recommend products we trust.</div>
+      <div style="color:var(--muted)">&copy; <span id="year"></span> @peace</div>
+    </footer>
+  </div>
+
+  <script>
+    // small JS: set year & simple affiliate-safety warning (no tracking included)
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Replace "YOUR_AFFILIATE_LINK_HERE" programmatically? (optional)
+    // Example: You could replace all default placeholders with actual affiliate links here.
+    // document.querySelectorAll('a[href="YOUR_AFFILIATE_LINK_HERE"]').forEach(a => a.href = "https://www.amazon.com/dp/ASIN/?tag=YOURTAG-20");
+  </script>
+</body>
+</html>
